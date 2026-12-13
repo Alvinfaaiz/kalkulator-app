@@ -54,6 +54,13 @@ class KalkulatorPage extends StatelessWidget {
                     child: TombolKalkulator(label: "delete", onPressed: () {}),
                   ),
                 ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: SizedBox(
+                    height: 72,
+                    child: TombolKalkulator(label: "%", onPressed: () {}),
+                  ),
+                ),
               ],
             ),
           ),
