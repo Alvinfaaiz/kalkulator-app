@@ -20,6 +20,26 @@ class KalkulatorApp extends StatelessWidget {
 class KalkulatorPage extends StatelessWidget {
   const KalkulatorPage({super.key});
 
+  Widget _buatBarisTombol(List<String> labels) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          for (int i = 0; i < labels.length; i++) ...[
+            if (i > 0) const SizedBox(width: 8),
+            Expanded(
+              flex: labels[i] == '0' ? 2 : 1,
+              child: SizedBox(
+                height: 64,
+                child: TombolKalkulator(label: labels[i], onPressed: () {}),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,36 +58,14 @@ class KalkulatorPage extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Row(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+            child: Column(
               children: [
-                Expanded(
-                  child: SizedBox(
-                    height: 72,
-                    child: TombolKalkulator(label: "C", onPressed: () {}),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: SizedBox(
-                    height: 72,
-                    child: TombolKalkulator(label: "⌫", onPressed: () {}),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: SizedBox(
-                    height: 72,
-                    child: TombolKalkulator(label: "%", onPressed: () {}),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: SizedBox(
-                    height: 72,
-                    child: TombolKalkulator(label: "÷", onPressed: () {}),
-                  ),
-                ),
+                _buatBarisTombol(['C', '⌫', '%', '÷']),
+                _buatBarisTombol(['7', '8', '9', '×']),
+                _buatBarisTombol(['4', '5', '6', '−']),
+                _buatBarisTombol(['1', '2', '3', '+']),
+                _buatBarisTombol(['0', '.', '=']),
               ],
             ),
           ),
