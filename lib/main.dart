@@ -38,11 +38,23 @@ class KalkulatorPage extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(24),
-            child: SizedBox(
-              height: 72,
-              width: double.infinity,
-              child: TombolKalkulator(label: '7', onPressed: () {}),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    height: 72,
+                    child: TombolKalkulator(label: "C", onPressed: () {}),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: SizedBox(
+                    height: 72,
+                    child: TombolKalkulator(label: "delete", onPressed: () {}),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
