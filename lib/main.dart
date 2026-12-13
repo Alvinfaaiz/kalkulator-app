@@ -37,7 +37,42 @@ class KalkulatorPage extends StatelessWidget {
               ),
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: SizedBox(
+              height: 72,
+              width: double.infinity,
+              child: TombolKalkulator(label: '7', onPressed: () {}),
+            ),
+          ),
         ],
+      ),
+    );
+  }
+}
+
+class TombolKalkulator extends StatelessWidget {
+  const TombolKalkulator({
+    super.key,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return FilledButton.tonal(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(16),
+        ),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
       ),
     );
   }
