@@ -24,7 +24,21 @@ class KalkulatorPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Kalkulator")),
-      body: const Center(child: Text("Kerangka halaman done")),
+      body: Column(
+        children: [
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              alignment: Alignment.bottomRight,
+              padding: const EdgeInsets.all(24),
+              child: const Text(
+                "0",
+                style: TextStyle(fontSize: 48, fontWeight: FontWeight.w500),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
