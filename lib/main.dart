@@ -12,7 +12,19 @@ class KalkulatorApp extends StatelessWidget {
     return MaterialApp(
       theme: ThemeData(useMaterial3: true),
       debugShowCheckedModeBanner: false,
-      home: const Placeholder(),
+      home: const KalkulatorPage(),
+    );
+  }
+}
+
+class KalkulatorPage extends StatelessWidget {
+  const KalkulatorPage({super.key});
+
+  @override
+  Widget build(BuildContext) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Kalkulator")),
+      body: const Center(child: Text("Kerangka halaman done")),
     );
   }
 }
