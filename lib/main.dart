@@ -51,7 +51,7 @@ class KalkulatorPage extends StatelessWidget {
                 Expanded(
                   child: SizedBox(
                     height: 72,
-                    child: TombolKalkulator(label: "⌫", onPressed: () {}),
+                    child: TombolKalkulator(label: "delete", onPressed: () {}),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -92,7 +92,9 @@ class TombolKalkulator extends StatelessWidget {
     return FilledButton.tonal(
       onPressed: onPressed,
       style: FilledButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
       ),
       child: Text(
         label,
