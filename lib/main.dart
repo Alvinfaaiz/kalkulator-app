@@ -32,8 +32,8 @@ class KalkulatorPage extends StatelessWidget {
               alignment: Alignment.bottomRight,
               padding: const EdgeInsets.all(16),
               child: const Text(
-                "42",
-                style: TextStyle(fontSize: 36, fontWeight: FontWeight.w500),
+                "0",
+                style: TextStyle(fontSize: 48, fontWeight: FontWeight.w500),
               ),
             ),
           ),
