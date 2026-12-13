@@ -10,10 +10,9 @@ class KalkulatorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Kalkulator', // judul
-      debugShowCheckedModeBanner: false, // menghilangakan tulisan debug
-      home:
-          const KalkulatorPage(), // menentukan halaman pertama yang ditampilkan
+      theme: ThemeData(useMaterial3: true),
+      debugShowCheckedModeBanner: false,
+      home: const Placeholder(),
     );
   }
 }
