@@ -20,8 +20,18 @@ class KalkulatorApp extends StatelessWidget {
   }
 }
 
-class KalkulatorPage extends StatelessWidget {
+class KalkulatorPage extends StatefulWidget {
   const KalkulatorPage({super.key});
+
+  @override
+  State<KalkulatorPage> createState() => _KalkulatorPageState();
+}
+
+class _KalkulatorPageState extends State<KalkulatorPage> {
+  String _tampilan = '0';
+  double? _angkaPertama;
+  String? _operator;
+  bool _resetInput = false;
 
   bool _isTombolUtama(String label) {
     return label == "=" ||
@@ -29,6 +39,142 @@ class KalkulatorPage extends StatelessWidget {
         label == '×' ||
         label == '−' ||
         label == '+';
+  }
+
+  void _reset() {
+    _tampilan = '0';
+    _angkaPertama = null;
+    _operator = null;
+    _resetInput = false;
+  }
+
+  double? _hitung(double a, double b, String op) {
+    switch (op) {
+      case '+':
+        return a + b;
+      case '−':
+        return a - b;
+      case '×':
+        return a * b;
+      case '÷':
+        if (b == 0) return null;
+        return a / b;
+      default:
+        return null;
+    }
+  }
+
+  String _formatAngka(double nilai) {
+    if (nilai.isNaN || nilai.isInfinite) return 'Error';
+    final double dibulatkan = double.parse(nilai.toStringAsPrecision(12));
+    if (dibulatkan == 0) return '0';
+    if (dibulatkan == dibulatkan.truncateToDouble() &&
+        dibulatkan.abs() < 1e15) {
+      return dibulatkan.toInt().toString();
+    }
+    return dibulatkan.toString();
+  }
+
+  void _tekanTombol(String label) {
+    setState(() {
+      if (label == 'C') {
+        _reset();
+        return;
+      }
+
+      if (label == '⌫') {
+        if (_tampilan == 'Error') {
+          _reset();
+          return;
+        }
+        if (_resetInput && _operator != null) return;
+        if (_tampilan.length <= 1 ||
+            (_tampilan.length == 2 && _tampilan.startsWith('-'))) {
+          _tampilan = '0';
+        } else {
+          _tampilan = _tampilan.substring(0, _tampilan.length - 1);
+        }
+        _resetInput = false;
+        return;
+      }
+
+      if (label == '%') {
+        if (_tampilan == 'Error') return;
+        final double? nilai = double.tryParse(_tampilan);
+        if (nilai == null) return;
+        _tampilan = _formatAngka(nilai / 100);
+        return;
+      }
+
+      if (label == '+' || label == '−' || label == '×' || label == '÷') {
+        if (_tampilan == 'Error') return;
+        final double? nilaiSekarang = double.tryParse(_tampilan);
+        if (nilaiSekarang == null) return;
+
+        if (_angkaPertama != null && _operator != null && !_resetInput) {
+          final double? hasil = _hitung(
+            _angkaPertama!,
+            nilaiSekarang,
+            _operator!,
+          );
+          if (hasil == null) {
+            _reset();
+            _tampilan = 'Error';
+            return;
+          }
+          _angkaPertama = hasil;
+          _tampilan = _formatAngka(hasil);
+        } else {
+          _angkaPertama = nilaiSekarang;
+        }
+
+        _operator = label;
+        _resetInput = true;
+        return;
+      }
+
+      if (label == '=') {
+        if (_tampilan == 'Error' ||
+            _angkaPertama == null ||
+            _operator == null) {
+          return;
+        }
+        final double? angkaKedua = double.tryParse(_tampilan);
+        if (angkaKedua == null) return;
+
+        final double? hasil = _hitung(_angkaPertama!, angkaKedua, _operator!);
+        if (hasil == null) {
+          _reset();
+          _tampilan = 'Error';
+        } else {
+          _tampilan = _formatAngka(hasil);
+          _angkaPertama = null;
+          _operator = null;
+          _resetInput = true;
+        }
+        return;
+      }
+
+      if (label == '.') {
+        if (_tampilan == 'Error') _reset();
+        if (_resetInput) {
+          _tampilan = '0.';
+          _resetInput = false;
+        } else if (!_tampilan.contains('.')) {
+          _tampilan += '.';
+        }
+        return;
+      }
+
+      // Tombol angka 0-9
+      if (_tampilan == 'Error') _reset();
+      if (_resetInput || _tampilan == '0') {
+        _tampilan = label;
+        _resetInput = false;
+      } else {
+        _tampilan += label;
+      }
+    });
   }
 
   Widget _buatBarisTombol(BuildContext context, List<String> labels) {
@@ -42,7 +188,10 @@ class KalkulatorPage extends StatelessWidget {
               flex: labels[i] == '0' ? 2 : 1,
               child: SizedBox(
                 height: 64,
-                child: TombolKalkulator(label: labels[i], onPressed: () {}),
+                child: TombolKalkulator(
+                  label: labels[i],
+                  onPressed: () => _tekanTombol(labels[i]),
+                ),
               ),
             ),
           ],
@@ -62,9 +211,12 @@ class KalkulatorPage extends StatelessWidget {
               width: double.infinity,
               alignment: Alignment.bottomRight,
               padding: const EdgeInsets.all(16),
-              child: const Text(
-                "0",
-                style: TextStyle(fontSize: 48, fontWeight: FontWeight.w500),
+              child: Text(
+                _tampilan,
+                style: const TextStyle(
+                  fontSize: 48,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
           ),
@@ -72,11 +224,11 @@ class KalkulatorPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
             child: Column(
               children: [
-                _buatBarisTombol(['C', '⌫', '%', '÷']),
-                _buatBarisTombol(['7', '8', '9', '×']),
-                _buatBarisTombol(['4', '5', '6', '−']),
-                _buatBarisTombol(['1', '2', '3', '+']),
-                _buatBarisTombol(['0', '.', '=']),
+                _buatBarisTombol(context, ['C', '⌫', '%', '÷']),
+                _buatBarisTombol(context, ['7', '8', '9', '×']),
+                _buatBarisTombol(context, ['4', '5', '6', '−']),
+                _buatBarisTombol(context, ['1', '2', '3', '+']),
+                _buatBarisTombol(context, ['0', '.', '=']),
               ],
             ),
           ),
