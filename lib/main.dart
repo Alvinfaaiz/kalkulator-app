@@ -10,7 +10,10 @@ class KalkulatorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(useMaterial3: true),
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+      ),
       debugShowCheckedModeBanner: false,
       home: const KalkulatorPage(),
     );
@@ -20,7 +23,15 @@ class KalkulatorApp extends StatelessWidget {
 class KalkulatorPage extends StatelessWidget {
   const KalkulatorPage({super.key});
 
-  Widget _buatBarisTombol(List<String> labels) {
+  bool _isTombolUtama(String label) {
+    return label == "=" ||
+        label == '÷' ||
+        label == '×' ||
+        label == '−' ||
+        label == '+';
+  }
+
+  Widget _buatBarisTombol(BuildContext context, List<String> labels) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
