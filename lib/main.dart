@@ -131,6 +131,7 @@ class _KalkulatorPageState extends State<KalkulatorPage> {
         }
 
         _operator = label;
+        _ekspresi = '${_formatAngka(_angkaPertama!)} $_operator';
         _resetInput = true;
         return;
       }
