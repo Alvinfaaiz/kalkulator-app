@@ -47,6 +47,7 @@ class _KalkulatorPageState extends State<KalkulatorPage> {
     _angkaPertama = null;
     _operator = null;
     _resetInput = false;
+    _ekspresi = '';
   }
 
   double? _hitung(double a, double b, String op) {
