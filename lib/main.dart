@@ -150,6 +150,7 @@ class _KalkulatorPageState extends State<KalkulatorPage> {
           _reset();
           _tampilan = 'Error';
         } else {
+          _ekspresi ='${_formatAngka(_angkaPertama!)} $_operator ${_formatAngka(angkaKedua)} =';
           _tampilan = _formatAngka(hasil);
           _angkaPertama = null;
           _operator = null;
@@ -160,6 +161,7 @@ class _KalkulatorPageState extends State<KalkulatorPage> {
 
       if (label == '.') {
         if (_tampilan == 'Error') _reset();
+        if (_resetInput && _operator == null) {_ekspresi = '';}
         if (_resetInput) {
           _tampilan = '0.';
           _resetInput = false;
@@ -217,17 +219,17 @@ class _KalkulatorPageState extends State<KalkulatorPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 crossAxisAlignment: CrossAxisAlignment.end,
-                children:[
+                children: [
                   if (_ekspresi.isNotEmpty)
-                  Text(
-                    _ekspresi,
-                    maxLines: 1,
-                    overflow: TextOverFlow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      color: Colors.black54.
-                    ),
-                  ),
+                    Text(
+                      _ekspresi,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        color: Colors.black54,
+                        ),
+                     ),
                   if (_ekspresi.isNotEmpty) const SizedBox(height: 4),
                   Text (
                     _tampilan,
