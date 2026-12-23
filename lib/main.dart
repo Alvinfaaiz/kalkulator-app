@@ -214,12 +214,29 @@ class _KalkulatorPageState extends State<KalkulatorPage> {
               width: double.infinity,
               alignment: Alignment.bottomRight,
               padding: const EdgeInsets.all(16),
-              child: Text(
-                _tampilan,
-                style: const TextStyle(
-                  fontSize: 48,
-                  fontWeight: FontWeight.w500,
-                ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children:[
+                  if (_ekspresi.isNotEmpty)
+                  Text(
+                    _ekspresi,
+                    maxLines: 1,
+                    overflow: TextOverFlow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      color: Colors.black54.
+                    ),
+                  ),
+                  if (_ekspresi.isNotEmpty) const SizedBox(height: 4),
+                  Text (
+                    _tampilan,
+                    style: const TextStyle(
+                      fontSize: 48,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
