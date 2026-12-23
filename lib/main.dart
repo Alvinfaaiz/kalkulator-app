@@ -29,7 +29,7 @@ class KalkulatorPage extends StatefulWidget {
 
 class _KalkulatorPageState extends State<KalkulatorPage> {
   String _tampilan = '0';
-  String _ekspresi = '':
+  String _ekspresi = '':;
   double? _angkaPertama;
   String? _operator;
   bool _resetInput = false;
