@@ -174,6 +174,9 @@ class _KalkulatorPageState extends State<KalkulatorPage> {
       // Tombol angka 0-9
       if (_tampilan == 'Error') _reset();
       if (_resetInput || _tampilan == '0') {
+        if (_resetInput && _operator == null) {
+          _ekspresi = '';
+        }
         _tampilan = label;
         _resetInput = false;
       } else {
